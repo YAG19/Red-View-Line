@@ -1,0 +1,40 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: moderation-service
+  
+  datasource:
+    url: jdbc:postgresql://product-review-postgres:5432/moderation_service_db
+    username: product_review_user
+    password: product_review_pass
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  security:
+    user:
+      name: ${ADMIN_USERNAME:admin}
+      password: ${ADMIN_PASSWORD:admin123}
+      roles: ADMIN
+
+moderation:
+  auto-flag:
+    enabled: true
+    keywords: ["spam", "inappropriate", "offensive"]
+  queue:
+    high-priority-threshold: 5
+    processing-timeout: 300000 # 5 minutes
+
+logging:
+  level:
+    com.productreview: DEBUG
+    org.springframework.security: DEBUG

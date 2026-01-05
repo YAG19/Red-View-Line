@@ -1,0 +1,55 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: reddit-integration-service
+  
+  datasource:
+    url: jdbc:postgresql://product-review-postgres:5432/reddit_integration_db
+    username: product_review_user
+    password: product_review_pass
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  kafka:
+    bootstrap-servers: product-review-kafka:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: reddit-integration-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.productreview.*"
+
+reddit:
+  api:
+    base-url: https://oauth.reddit.com
+    user-agent: ProductReviewTimeline/1.0
+    rate-limit:
+      requests-per-minute: 60
+      burst-size: 10
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      reddit-api:
+        register-health-indicator: true
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+
+logging:
+  level:
+    com.productreview: DEBUG

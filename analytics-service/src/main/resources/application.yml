@@ -1,0 +1,27 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: analytics-service
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  dynamodb:
+    endpoint: ${DYNAMODB_ENDPOINT:http://localhost:4566}
+    table-prefix: ${DYNAMODB_TABLE_PREFIX:dev-}
+  s3:
+    endpoint: ${S3_ENDPOINT:http://localhost:4566}
+    bucket: ${S3_BUCKET:product-review-analytics}
+
+analytics:
+  sentiment:
+    model-path: ${SENTIMENT_MODEL_PATH:models/sentiment-model.bin}
+  batch:
+    size: 1000
+    interval: 3600000 # 1 hour
+
+logging:
+  level:
+    com.productreview: DEBUG
+    com.amazonaws: WARN

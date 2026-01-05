@@ -1,0 +1,184 @@
+# ===========================
+# Java & Maven
+# ===========================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+logs/
+/tmp/
+*.tmp
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ===========================
+# Spring Boot
+# ===========================
+spring-boot-*.log
+application-*.properties
+application-*.yml
+!application.yml
+!application.properties
+!application-test.yml
+!application-test.properties
+
+# ===========================
+# IDE - IntelliJ IDEA
+# ===========================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.idea_modules/
+
+# ===========================
+# IDE - Eclipse
+# ===========================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+# ===========================
+# IDE - VS Code
+# ===========================
+.vscode/
+*.code-workspace
+.history/
+
+# ===========================
+# IDE - NetBeans
+# ===========================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ===========================
+# Operating System Files
+# ===========================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ===========================
+# Docker
+# ===========================
+# Don't ignore docker-compose files, but ignore volumes
+!docker-compose.yml
+!docker-compose.*.yml
+docker-compose.override.yml
+.dockerignore
+
+# Ignore Docker helper script
+get-docker.sh
+
+# ===========================
+# Environment & Secrets
+# ===========================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+secrets/
+
+# ===========================
+# Build & Dependencies
+# ===========================
+node_modules/
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+buildNumber.properties
+.flattened-pom.xml
+
+# ===========================
+# Testing
+# ===========================
+coverage/
+*.coverage
+.nyc_output/
+test-results/
+junit.xml
+
+# ===========================
+# Databases
+# ===========================
+*.db
+*.sqlite
+*.sqlite3
+*.h2.db
+
+# ===========================
+# Caches & Temporary Files
+# ===========================
+.cache/
+*.swp
+*.swo
+*.bak
+*.backup
+*~.nib
+*.pid
+*.seed
+*.pid.lock
+
+# ===========================
+# Project Specific
+# ===========================
+# Antigravity/Cursor IDE
+.antigravity-server/
+.cursor/
+
+# Application logs
+auth-service.log
+reddit-integration-service.log
+review-management-service.log
+product-registry-service.log
+notification-service.log
+analytics-service.log
+moderation-service.log
+
+# Temporary build files
+*.orig
+*.rej
+
+# Maven Wrapper
+!.mvn/wrapper/maven-wrapper.properties

@@ -1,0 +1,54 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: review-management-service
+  
+  datasource:
+    url: jdbc:postgresql://product-review-postgres:5432/review_management_db
+    username: product_review_user
+    password: product_review_pass
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  
+  data:
+    redis:
+      host: product-review-redis
+      port: 6379
+      timeout: 2000ms
+  
+  kafka:
+    bootstrap-servers: product-review-kafka:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: review-management-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.productreview.*"
+
+cache:
+  timeline:
+    ttl: 300 # 5 minutes
+  review:
+    ttl: 600 # 10 minutes
+
+logging:
+  level:
+    com.productreview: DEBUG
